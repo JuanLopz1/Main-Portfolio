@@ -21,7 +21,7 @@ export function icon(name) {
 
 const detailUrl = project => `/projects/${project.slug}/`;
 const tags = list => `<ul class="tags" aria-label="Technologies">${list.map(text => `<li>${escape(text)}</li>`).join('')}</ul>`;
-const kicker = text => `<p class="kicker"><span class="marker" aria-hidden="true"></span>${escape(text)}</p>`;
+const kicker = text => `<p class="kicker">${escape(text)}</p>`;
 const linkDestination = (href, newTab) => `href="${escape(href)}"${newTab ? ' target="_blank" rel="noopener"' : ''}`;
 const linkLabel = (label, newTab) => `${escape(label)}${newTab ? '<span class="sr-only"> (opens in a new tab)</span>' : ''}`;
 const button = (href, label, kind, glyph, { id, newTab } = {}) => `<a ${id ? `id="${escape(id)}" ` : ''}class="button button-${kind}" ${linkDestination(href, newTab)}>${linkLabel(label, newTab)}${glyph ? icon(glyph) : ''}</a>`;
@@ -31,13 +31,13 @@ const image = (shot, eager = false) => `<img src="/assets/${escape(shot.src)}" w
 
 function nav() {
   return `<header class="site-header dark"><nav class="wrap site-nav" aria-label="Main">
-    <a class="brand" href="/"><img class="monogram" src="/assets/favicon.svg" width="35" height="35" alt=""><span>Juan López</span></a>
-    <ul><li><a class="nav-link" href="/#projects">Projects</a></li><li><a class="nav-link" href="/#about">About</a></li><li><a class="nav-link" href="/#contact">Contact</a></li></ul>
+    <a class="brand" href="/" aria-label="Juan López home"><img class="monogram" src="/assets/favicon.svg" width="35" height="35" alt=""><span class="brand-name">Juan López</span></a>
+    <ul><li><a class="nav-link" href="/#projects">Projects</a></li><li><a class="nav-link" href="/#about">About</a></li><li><a class="nav-link" href="/#contact">Contact</a></li><li class="nav-resume-item"><a class="nav-link nav-resume" href="${site.resume}">Resume</a></li><li><button class="theme-toggle" type="button" data-theme-toggle hidden>Light</button></li></ul>
   </nav></header>`;
 }
 
 function footer() {
-  return `<footer class="footer dark"><div class="wrap"><p>Juan López <span aria-hidden="true">·</span> Ontario, Canada</p>${link(site.resume, 'View résumé', 'external')}</div></footer>`;
+  return `<footer class="footer dark"><div class="wrap"><p>Juan López <span aria-hidden="true">·</span> Ontario, Canada</p>${link(site.resume, 'View resume', 'external')}</div></footer>`;
 }
 
 export function page({ title, description, path, body, stylesheet, script, noindex = false }) {
@@ -47,12 +47,13 @@ export function page({ title, description, path, body, stylesheet, script, noind
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#191d26">
+  <meta name="theme-color" content="#0b0b0b">
+  <script src="/scripts/theme.js"></script>
   <title>${escape(title)}</title>
   <meta name="description" content="${escape(description)}">
   <link rel="canonical" href="${canonical}">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
   ${stylesheet ? `<link rel="stylesheet" href="/assets/${stylesheet}">` : ''}
   ${noindex ? '<meta name="robots" content="noindex">' : ''}
@@ -73,7 +74,7 @@ export function page({ title, description, path, body, stylesheet, script, noind
   <script type="module" src="/scripts/project-navigation.mjs"></script>
   ${script ? `<script type="module" src="/scripts/${script}"></script>` : ''}
 </head>
-<body>
+<body class="${stylesheet === 'demo.css' ? 'demo-page' : 'portfolio-page'}">
   <a class="skip-link" href="#main">Skip to main content</a>
   ${nav()}
   <main id="main" tabindex="-1">${body}</main>
@@ -83,13 +84,12 @@ export function page({ title, description, path, body, stylesheet, script, noind
 }
 
 function card(project) {
-  const projectLink = `<a id="featured-${project.slug}" class="text-link" href="${detailUrl(project)}" aria-label="Case study: ${escape(project.title)}">Case study${icon('right')}</a>`;
+  const projectLink = `<a id="featured-${project.slug}" class="project-card-link" href="${detailUrl(project)}" aria-label="View project: ${escape(project.title)}"><span>View project</span>${icon('right')}</a>`;
   return `<article class="project-card">
     <div class="project-shot">${image(project.cardImage ?? project.image)}</div>
     <div class="card-content">
-      <p class="kicker">${escape(project.area)}</p>
-      <h3>${escape(project.title)}</h3>
-      <p>${escape(project.summary)}</p>
+      <div class="card-heading"><h3>${escape(project.title)}</h3><p class="project-category">${escape(project.area)}</p></div>
+      <p class="card-summary">${escape(project.summary)}</p>
       ${tags(project.stack)}
       <div class="actions">${projectLink}${project.demo ? demoLink(project.demo.href, project.demo.label) : ''}</div>
     </div>
@@ -100,33 +100,35 @@ export function home() {
   const [amt] = projects;
   return page({ title: "Juan López | Software, Data & Automation in Ontario", description: site.description, path: '/', body: `
     <section class="hero dark" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          ${kicker('Portfolio / Ontario, Canada')}
-          <h1 id="hero-title">Juan López</h1>
-          <p class="hero-role">IT Coordinator · Software &amp; Data Automation</p>
-          <p class="hero-intro">I build tools for checking and moving data, automating repeatable work, and making records easier to manage.</p>
-          <div class="actions">
-            ${button('#projects', 'Explore projects', 'primary', 'down')}
-            ${button(site.resume, 'View résumé', 'outline', 'external')}
-            ${button(site.bot, `Talk to ${site.botName}`, 'quiet', 'external', { newTab: true })}
+      <div class="wrap">
+        <div class="hero-meta"><p>IT Coordinator</p><p>Ontario, Canada</p></div>
+        <h1 id="hero-title" class="hero-name"><span>Juan</span> <span>López</span></h1>
+        <div class="hero-bottom">
+          <div class="hero-copy">
+            <p class="hero-role">Software development<br> &amp; data automation.</p>
+            <p class="hero-intro">I build tools for checking and moving data, automating repeatable work and making records easier to manage.</p>
+            <div class="actions">
+              ${button('#projects', 'Explore projects', 'primary', 'down')}
+              ${link(site.resume, 'View resume', 'external')}
+              ${link(site.bot, `Talk to ${site.botName}`, 'external', '', true)}
+            </div>
           </div>
+          <article class="hero-feature" aria-label="Featured project: Address Migration Toolkit">
+            <div class="hero-feature-image">${image(amt.image, true)}</div>
+            <div class="hero-feature-caption">
+              <div><p class="project-category">Python · Data automation</p><h2><a id="hero-project" class="project-card-link" href="${detailUrl(amt)}">Address Migration Toolkit${icon('right')}</a></h2></div>
+              ${demoLink(amt.demo.href, 'Try demo')}
+            </div>
+          </article>
         </div>
-        <figure class="hero-visual">
-          <div class="hero-frame">
-            <div class="frame-top"><span>${icon('table')}Address Migration Toolkit</span><span class="frame-tag">Synthetic demo</span></div>
-            ${image(amt.image, true)}
-          </div>
-          <figcaption class="hero-caption"><span>Sample CSV · Original Python rules · Report export</span>${demoLink(amt.demo.href, 'Try the demo')}</figcaption>
-        </figure>
       </div>
     </section>
     <section id="projects" class="section wrap" aria-labelledby="featured-title">
-      <div class="section-title"><div>${kicker('Portfolio')}<h2 id="featured-title">Featured projects</h2></div><p>Public applications and independent demos, with case studies that explain what I built.</p></div>
+      <div class="section-title"><h2 id="featured-title">Selected<br> work.</h2><p>Applications, automation<br> and a game you can play.</p></div>
       <div class="feature-grid">${projects.filter(project => project.featured).map(card).join('')}</div>
     </section>
     <section class="section project-index wrap" aria-labelledby="index-title">
-      <div class="section-title"><div>${kicker('Browse the work')}<h2 id="index-title">Project index</h2></div></div>
+      <div class="section-title index-heading"><h2 id="index-title">All projects</h2></div>
       <ul class="index-list">${projects.map(project => `<li><a id="project-${project.slug}" class="index-link" href="${detailUrl(project)}">
         <span><span class="index-title">${escape(project.title)}</span><span class="index-area">${escape(project.area)}</span></span>
         <span class="index-status">${escape(project.status)}</span>${icon('right')}
@@ -134,13 +136,16 @@ export function home() {
     </section>
     <section id="about" class="section about" aria-labelledby="about-title">
       <div class="wrap about-grid">
-        <div>${kicker('Background')}<h2 id="about-title">About me</h2><p class="intro">I’m Juan David López Murillo, an IT Coordinator at PenFinancial Credit Union in Welland. I support workplace technology and build Python and SQL workflows for data validation, migration, and reporting. I’m also finishing the Computer Programming and Analysis advanced diploma at Niagara College.</p>${link(site.resume, 'See my experience and education', 'external')}</div>
+        <h2 id="about-title">A little<br> about me.</h2>
+        <div class="about-copy"><p class="intro">I’m Juan David López Murillo, an IT Coordinator at PenFinancial Credit Union in Welland. I support workplace technology and build Python and SQL workflows for data validation, migration and reporting. I’m also finishing the Computer Programming and Analysis advanced diploma at Niagara College.</p>${link(site.resume, 'View my resume', 'external')}
         <dl class="profile-facts"><div><dt>PenFinancial Credit Union</dt><dd>IT Coordinator · May 2026–Present</dd></div><div><dt>Niagara College</dt><dd>Computer Programming and Analysis · Expected December 2026</dd></div><div><dt>Based in</dt><dd>Ontario, Canada</dd></div></dl>
+        </div>
       </div>
     </section>
     <section id="contact" class="section contact dark" aria-labelledby="contact-title">
-      <div class="wrap contact-grid"><div>${kicker('Contact')}<h2 id="contact-title">Get in touch.</h2><p>For questions about my work, projects, or opportunities.</p></div>
-      <div class="actions">${button(`mailto:${site.email}`, site.email, 'primary', 'mail')}${button(site.linkedin, 'LinkedIn', 'outline', 'external')}${button(site.bot, site.botName, 'quiet', 'external', { newTab: true })}</div></div>
+      <div class="wrap"><h2 id="contact-title">Let’s talk.</h2><div class="contact-grid">
+      <a class="contact-email" href="mailto:${site.email}">${site.email}${icon('external')}</a>
+      <div class="actions">${link(site.linkedin, 'LinkedIn', 'external')}${link(site.bot, site.botName, 'external', '', true)}</div></div></div>
     </section>` });
 }
 
@@ -223,7 +228,7 @@ export function schedulingDemo() {
     </div></section>
     <div class="wrap demo-shell schedule-demo">
       <section class="demo-panel" aria-labelledby="booking-title">
-        <div class="panel-heading"><div><h2 id="booking-title">Book a session</h2><p>Select a participant, a session type, and a time.</p></div></div>
+        <div class="panel-heading"><div><h2 id="booking-title">Book a session</h2><p>Select a participant, a session type and a time.</p></div></div>
         <form class="booking-form" id="booking-form">
           <div><label for="participant">Participant</label><select id="participant" required><option>Alex R.</option><option>Riley M.</option><option>Sam K.</option></select></div>
           <div><label for="session-type">Session type</label><select id="session-type" required><option>Private session</option><option>Semi-private session</option></select></div>

@@ -238,7 +238,7 @@ function renderPanel() {
       break;
     }
     default:
-      show("Ready for the night shift?", "Four levels of orders, shortcuts, and traffic.",
+      show("Ready for the night shift?", "Four levels of orders, shortcuts and traffic.",
         [button("Start delivery", "start", true), button("How to play", "help"), button("High scores", "scores")]);
   }
 }
