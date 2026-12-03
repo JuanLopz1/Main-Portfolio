@@ -137,7 +137,7 @@ export function home() {
     <section id="about" class="section about" aria-labelledby="about-title">
       <div class="wrap about-grid">
         <h2 id="about-title">A little<br> about me.</h2>
-        <div class="about-copy"><p class="intro">I’m Juan David López Murillo, an IT Coordinator at PenFinancial Credit Union in Welland. I support workplace technology and build Python and SQL workflows for data validation, migration and reporting. I’m also finishing the Computer Programming and Analysis advanced diploma at Niagara College.</p>${link(site.resume, 'View my resume', 'external')}
+        <div class="about-copy"><p class="intro">I’m Juan David López Murillo, an IT Coordinator at PenFinancial Credit Union in Welland. I support workplace technology and build Python and SQL workflows for data validation, migration and reporting. I’m also finishing the Computer Programming and Analysis advanced diploma at Niagara College.</p><h3>Professional goal</h3><p>My goal is to grow as a technology professional by building practical software, automating business processes and using data to solve real-world problems. I want to continue developing my technical and leadership skills while contributing to meaningful projects.</p>${link(site.resume, 'View my resume', 'external')}
         <dl class="profile-facts"><div><dt>PenFinancial Credit Union</dt><dd>IT Coordinator · May 2026–Present</dd></div><div><dt>Niagara College</dt><dd>Computer Programming and Analysis · Expected December 2026</dd></div><div><dt>Based in</dt><dd>Ontario, Canada</dd></div></dl>
         </div>
       </div>
@@ -175,6 +175,7 @@ export function detail(project) {
         <section><h2>Result and lessons</h2><p>${escape(project.outcome)}</p></section>
       </div>
       <aside class="detail-aside" aria-label="Project facts">
+        <section><h2>Skills demonstrated</h2><h3>Primary skills</h3>${tags(project.primarySkills)}<h3>Secondary skills</h3>${tags(project.secondarySkills)}</section>
         <section><h2>Stack</h2>${tags(project.stack)}</section>
         <section><h2>${escape(project.status)}</h2><p>${escape(project.instructions)}</p>${project.demo ? demoLink(project.demo.href, project.demo.label) : ''}</section>
       </aside>
