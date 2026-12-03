@@ -13,6 +13,8 @@ export const site = {
 export const projects = [
   {
     slug: 'address-migration-toolkit',
+    primarySkills: ["Data validation","process automation","API integration"],
+    secondarySkills: ["Analytical thinking","attention to detail","problem-solving"],
     title: 'Address Migration Toolkit',
     area: 'Data automation',
     context: 'Workplace project & browser demo',
@@ -31,6 +33,8 @@ export const projects = [
   },
   {
     slug: 'juan-bot',
+    primarySkills: ["Conversational interface development","workflow automation","AI integration"],
+    secondarySkills: ["Independent learning","adaptability","user-focused design"],
     title: site.botName,
     area: 'Conversational interface',
     context: 'Personal project',
@@ -50,6 +54,8 @@ export const projects = [
   },
   {
     slug: 'cotas',
+    primarySkills: ["Full-stack development","REST API design","database management"],
+    secondarySkills: ["Problem-solving","software testing","user-focused design"],
     title: 'CoTas',
     area: 'Full-stack application',
     context: 'Personal project',
@@ -70,6 +76,8 @@ export const projects = [
   },
   {
     slug: 'movement-unlimited',
+    primarySkills: ["Backend development","relational data modeling","project coordination"],
+    secondarySkills: ["Leadership","teamwork","communication","time management"],
     title: 'Movement Unlimited',
     area: 'Client software',
     context: 'Niagara College team project',
@@ -80,7 +88,7 @@ export const projects = [
     demo: { href: 'https://movement-demo.juanlopez.ca/', label: 'Open the Movement Unlimited app' },
     image: { src: 'movement-calendar.jpg', width: 1200, height: 820, alt: 'Movement Unlimited’s calendar showing recent and upcoming appointments in the fictional demo workspace.' },
     problem: 'The client needed a consistent way to manage records that had been tracked in spreadsheets. The team designed an application with structured data and clear validation.',
-    contribution: 'On a five-person team, I contributed to backend endpoints, relational models and input validation. I also worked on session flow, calendar readability and role-specific Help content.',
+    contribution: 'On a five-person team, I contributed to backend endpoints, relational models and input validation. I also worked on session flow, calendar readability and role-specific Help content. As team coordinator, I organized meetings, tracked deadlines, clarified responsibilities and helped redistribute tasks when needed to keep the project on schedule.',
     creditTitle: 'My role on the team',
     workflow: 'Sessions connect a date and time to a teacher, a session type and the people attending. We put validation alongside those relationships so the calendar and session screens use the same records. I helped refine the session forms and the way scheduled sessions appear on the calendar.',
     features: ['Relational records for sessions and scheduling', 'Backend endpoints with input checks', 'Role-based access and a calendar view'],
@@ -89,6 +97,8 @@ export const projects = [
   },
   {
     slug: 'nc-latin-club',
+    primarySkills: ["Localization","web development","interactive data presentation"],
+    secondarySkills: ["Collaboration","accessibility awareness","communication"],
     title: 'NC Latin Club',
     area: 'Community website',
     context: 'Collaborative project',
@@ -106,6 +116,8 @@ export const projects = [
   },
   {
     slug: 'delivery-cat',
+    primarySkills: ["Object-oriented programming","game development","software testing"],
+    secondarySkills: ["Creativity","debugging","problem-solving"],
     title: 'Delivery Cat',
     area: 'Windows arcade game',
     context: 'Individual game project',
@@ -127,6 +139,8 @@ export const projects = [
   },
   {
     slug: 'chooseai',
+    primarySkills: ["Java desktop development","interface design","rule-based logic"],
+    secondarySkills: ["Analytical thinking","attention to detail","critical thinking"],
     title: 'ChooseAI',
     area: 'Java desktop prototype',
     context: 'Niagara College individual project',
